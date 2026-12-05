@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMS S4 挑戰者伺服器｜蕾媞＋高級通行證精算升等＆資源投入攻略</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+
+    :root {
+      --background: #0b0f19;
+      --content: #111827;
+      --card: #161f32;
+      --sidebar: #0f1626;
+      --border: #263249;
+      --card-border: #243047;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #e2e8f0;
+      --primary: #818cf8;
+      --primary-foreground: #0b0f19;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --accent: #312e81;
+      --link: #93c5fd;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --chart-1: #818cf8;
+      --chart-2: #34d399;
+      --chart-3: #f59e0b;
+      --chart-4: #f472b6;
+      --chart-5: #38bdf8;
+      --chart-6: #a78bfa;
+    }
+    html.light {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --sidebar: #f8fafc;
+      --border: #cbd5e1;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #1e293b;
+      --primary: #4f46e5;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #e0e7ff;
+      --link: #2563eb;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #4f46e5;
+      --chart-2: #059669;
+      --chart-3: #d97706;
+      --chart-4: #db2777;
+      --chart-5: #0284c7;
+      --chart-6: #7c3aed;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 14px;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tab-btn[aria-selected="false"] {
+      background-color: var(--card);
+      color: var(--muted-foreground);
+      border-color: var(--border);
+    }
+    .tab-btn[aria-selected="false"]:hover {
+      color: var(--foreground);
+      border-color: var(--primary);
+    }
+    .pill-active {
+      background-color: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .pill-idle {
+      background-color: var(--content);
+      color: var(--foreground);
+      border-color: var(--border);
+    }
+    .ms-icon {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      object-fit: contain;
+    }
+    .icon-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.45rem;
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .icon-slot-md { width: 32px; height: 32px; }
+    .icon-slot-sm { width: 26px; height: 26px; }
+    .tier-unlocked {
+      border-color: var(--success) !important;
+      background-color: color-mix(in srgb, var(--success) 8%, var(--content));
+    }
+    .row-highlight {
+      background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--sidebar)]/95 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-12 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1 sm:gap-2 overflow-x-auto whitespace-nowrap">
+        <a href="./index.html" class="px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">首頁總覽</a>
+        <a href="./lethe.html" class="px-3 py-1.5 rounded-lg text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--content)] transition-colors">蕾媞養成＆HEXA 實圖</a>
+        <a href="./challenger-s4.html" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">S4 挑戰者伺服器精算</a>
+      </div>
+      <button id="site-theme-toggle" type="button" class="shrink-0 px-2.5 py-1 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] hover:border-[var(--primary)] cursor-pointer">
+        切換亮色
+      </button>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 py-5 space-y-5 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2.5 py-0.5 rounded-full font-semibold border border-[var(--primary)] text-[var(--primary)]">TMS S4・蕾媞＋高級通行證專版</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">2026/12/02 ～ 2027/04/06</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">預算：900 楓點（一般＋高級）</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">挑戰者伺服器 S4｜蕾媞精算升等＆高級通行證資源投入全攻略</h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            精確列出 18,000 張 EXP 券每跳張數、11 場藍莓農場（3→3→5）與 Lv.268 喝 269 水時機，以及每件高級通行證獎勵給蕾媞的最佳去向
+          </p>
+        </div>
+        <div id="s4-kpis" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-2 gap-2 shrink-0 text-xs"></div>
+      </div>
+    </header>
+
+    <!-- 4 Navigation Tabs (Default Tab 1 = Precision Playbook) -->
+    <nav role="tablist" aria-label="挑戰者 S4 攻略分頁" class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1">
+      <button role="tab" aria-selected="true" data-tab="playbook" class="tab-btn px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+        1. 蕾媞＋高級通行證精算實戰表
+      </button>
+      <button role="tab" aria-selected="false" data-tab="overview" class="tab-btn px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+        2. S4 活動總覽＆時程作業
+      </button>
+      <button role="tab" aria-selected="false" data-tab="pass" class="tab-btn px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+        3. 全通行證對照＆硬幣商店
+      </button>
+      <button role="tab" aria-selected="false" data-tab="tiers" class="tab-btn px-3.5 py-2 rounded-lg border text-xs sm:text-sm font-medium transition-colors cursor-pointer">
+        4. 段位獎勵＆互動積分試算
+      </button>
+    </nav>
+
+    <!-- ==================== TAB 1: LETHE + ADVANCED PASS PRECISION PLAYBOOK ==================== -->
+    <section id="tab-playbook" class="tab-panel space-y-4">
+
+      <!-- Quick Executive Summary Strip -->
+      <div class="bg-[var(--card)] border-l-4 border border-[var(--border)] rounded-xl p-4 text-xs space-y-2" style="border-left-color: var(--primary)">
+        <div class="text-sm font-bold">一句話核心路線（新創蕾媞・只買高級通行證 900 楓點）</div>
+        <div class="flex flex-wrap items-center gap-1.5 leading-relaxed">
+          <span class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--card-border)] font-semibold">① 1→200 開4倍券衝</span>
+          <span class="text-[var(--muted-foreground)] font-bold">→</span>
+          <span class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--card-border)] font-semibold">② 200→230 打4~5張草莓農場（EXP券忍住！）</span>
+          <span class="text-[var(--muted-foreground)] font-bold">→</span>
+          <span class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--card-border)] font-semibold">③ 230→260 階梯砸 18,000 張 EXP 券</span>
+          <span class="text-[var(--muted-foreground)] font-bold">→</span>
+          <span class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--card-border)] font-semibold">④ 260 秒領30等雅努斯＋3場藍莓</span>
+          <span class="text-[var(--muted-foreground)] font-bold">→</span>
+          <span class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--card-border)] font-semibold">⑤ 266 打3場藍莓→268喝269水跳270</span>
+          <span class="text-[var(--muted-foreground)] font-bold">→</span>
+          <span class="px-2 py-1 rounded bg-[var(--content)] border border-[var(--card-border)] font-semibold">⑥ 270 打最後5場藍莓直達 272.7%＋米特拉畢業</span>
+        </div>
+      </div>
+
+      <!-- SECTION A: 200 -> 260 (1+4 MAX) EXP VOUCHER EXACT TABLE + SIMULATOR -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold">階段 A｜Lv.200 → Lv.260（究極燃燒 MAX 1+4）草莓農場＆EXP 券精確張數表</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">高級通行證共分三批給 <strong>18,000 張 EXP 交換券</strong>（200等 5,000 ＋ 230等 5,000 ＋ 250等 8,000）</p>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--card-border)]">1+4 每跳 1 次＝直接 +5 等</span>
+        </div>
+
+        <!-- Interactive 1+4 EXP Voucher Simulator -->
+        <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="font-bold text-sm text-[var(--primary)]">互動式 1+4 燃燒 EXP 交換券落點試算器</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-exp-lv="235" data-exp-cnt="10000" class="exp-preset px-2 py-1 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">情境1：235等吃前10,000張</button>
+              <button type="button" data-exp-lv="240" data-exp-cnt="10000" class="exp-preset px-2 py-1 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">情境2：240等吃前10,000張(推)</button>
+              <button type="button" data-exp-lv="250" data-exp-cnt="8000" class="exp-preset px-2 py-1 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">情境3：250等吃8,000張</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-center">
+            <div class="space-y-1">
+              <label for="sim-start-lv" class="text-[var(--muted-foreground)] block">準備開始吃券的等級（1+4 節點）</label>
+              <select id="sim-start-lv" class="w-full px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] cursor-pointer">
+                <option value="200">Lv. 200</option>
+                <option value="205">Lv. 205</option>
+                <option value="210">Lv. 210</option>
+                <option value="215">Lv. 215</option>
+                <option value="220">Lv. 220</option>
+                <option value="225">Lv. 225</option>
+                <option value="230">Lv. 230</option>
+                <option value="235">Lv. 235</option>
+                <option value="240" selected>Lv. 240（最推薦起吃點）</option>
+                <option value="245">Lv. 245</option>
+                <option value="250">Lv. 250</option>
+                <option value="255">Lv. 255</option>
+              </select>
+            </div>
+            <div class="space-y-1">
+              <div class="flex justify-between">
+                <label for="sim-vouchers" class="text-[var(--muted-foreground)]">預計投入 EXP 交換券張數</label>
+                <span id="sim-vouchers-out" class="font-mono font-bold text-[var(--primary)]">10,000 張</span>
+              </div>
+              <input id="sim-vouchers" type="range" min="1000" max="25000" step="500" value="10000" class="w-full accent-[var(--primary)] cursor-pointer" />
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--primary)] space-y-0.5">
+              <div class="text-[var(--muted-foreground)]">試算落點結果（1+4 燃燒）</div>
+              <div id="sim-result" class="text-sm font-bold text-[var(--primary)]">Lv. 245 ＋ 進度 73.1%（差 1,812 張上 250）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exact Per-Jump Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[660px]">
+            <thead>
+              <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-2 font-medium w-28">1+4 跳級區間</th>
+                <th class="py-2 px-2 font-medium w-32">單次跳級需 EXP 券</th>
+                <th class="py-2 px-2 font-medium w-28">建議策略</th>
+                <th class="py-2 pl-2 font-medium">蕾媞＋高級通行證實際操作細節</th>
+              </tr>
+            </thead>
+            <tbody id="exp-jump-table" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+
+        <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)] text-xs text-[var(--muted-foreground)] space-y-1">
+          <div><strong class="text-[var(--foreground)]">為什麼「忍到 240 再砸前 10,000 張」最划算？</strong> 200～230 靠 <strong>4～5 張草莓農場</strong>（記得配精靈墜飾 +30%）＋4 倍券 20~30 分鐘就衝完了；230～240 在副本化阿爾卡娜開 4 倍券也很快。把 10,000 張砸在 <strong>240→245（5,073 張）＋245→250（灌 4,927 張，只差約 1,812 張＝1 天每日＋怪公秒升 250）</strong>，一到 250 再領 <strong>8,000 張</strong>秒吃 <strong>250→255（約 3,363~4,603 張）</strong>，剩餘約 <strong>3,400~4,600 張</strong>全部灌進最硬的 <strong>255→260（需 10,831 張）</strong>，省下超過一半的 255 坐牢時間！</div>
+          <div>※ 註：250→255 視前面溢出與版本曲線約需 3,363～4,603 張；若想輸入小數點經驗 % 精算，可搭配巴哈常用工具 <code>mapleroad.kr/utils/exp_coupon</code> 或 MapleKit。</div>
+        </div>
+      </div>
+
+      <!-- SECTION B: 260 -> 272+ BLUEBERRY FARM 11 RUNS + 269 POTION EXACT PLAYBOOK -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold">階段 B｜Lv.260 → Lv.272.7%（燃燒 BEYOND 1+1）藍莓農場 11 場 ＋ 269 水精算順序</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">一般＋高級通行證總計送 <strong>11 張藍莓農場入場券</strong>（260送3張、265送4張、270送4張）＋ <strong>1 瓶成長祕藥(200~269)</strong></p>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded font-bold" style="background: color-mix(in srgb, var(--success) 18%, transparent); color: var(--success)">精算節奏：3 場 → 練到266 → 3 場 → 喝269水 → 5 場</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border-t-4 border border-[var(--card-border)] space-y-1.5" style="border-top-color: var(--chart-1)">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold" style="color: var(--chart-1)">STEP 1｜Lv.260</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] font-mono">打 3 場</span>
+            </div>
+            <div class="text-sm font-bold">260 → 262 (42%)</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">一上 260 立刻六轉、開燃燒 BEYOND (1+1)、領<strong>免費 30 等雅努斯</strong>＋賽爾尼溫 7 等符文，把 260 送的 <strong>3 張藍莓農場</strong>直接打完！</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border-t-4 border border-[var(--card-border)] space-y-1.5" style="border-top-color: var(--chart-2)">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold" style="color: var(--chart-2)">STEP 2｜262→266</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] font-mono">先存券！</span>
+            </div>
+            <div class="text-sm font-bold">262 → 266 (0%)</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">靠<strong>史詩副本（通行證送 5 張額外獎勵券）</strong>、極限怪公、AUT 每日、活動上級 EXP 券推上 266。<strong>※ 265 領到的 4 張藍莓忍到 266 再打！</strong></p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border-t-4 border border-[var(--card-border)] space-y-1.5" style="border-top-color: var(--chart-3)">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold" style="color: var(--chart-3)">STEP 3｜Lv.266</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] font-mono">打 3 場 (留1)</span>
+            </div>
+            <div class="text-sm font-bold">266 → 268 (26%)</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">到 266 後從手上 4 張藍莓中<strong>只打 3 場</strong>（留 1 張備用），配合 1+1 直接衝到 <strong>Lv.268 26%</strong>，立刻解鎖 268 獎勵「成長祕藥(200~269)」！</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border-t-4 border border-[var(--card-border)] space-y-1.5" style="border-top-color: var(--chart-4)">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold" style="color: var(--chart-4)">STEP 4｜Lv.268</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] font-mono">喝 269 水</span>
+            </div>
+            <div class="text-sm font-bold">268 → 270 (直跳!)</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">在 <strong>Lv.268 喝下「成長祕藥(200~269)」</strong>，搭配 1+1 燃燒直接跳上 <strong>Lv.270</strong>！瞬間解鎖奧迪溫 7 等符文、米特拉箱與 4 張新藍莓券！</p>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border-t-4 border border-[var(--card-border)] space-y-1.5" style="border-top-color: var(--success)">
+            <div class="flex items-center justify-between">
+              <span class="font-mono font-bold" style="color: var(--success)">STEP 5｜Lv.270</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] font-mono">打最後 5 場</span>
+            </div>
+            <div class="text-sm font-bold">270 → 272 (72%)</div>
+            <p class="text-[var(--muted-foreground)] leading-relaxed">把先前留的 1 張＋270 領的 4 張＝<strong>5 張藍莓農場全數打完</strong>，直接推進至 <strong>Lv.272 72%</strong>！後續靠 30 等雅努斯＋每週作業輕鬆上 275～280。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION C: COMPLETE ADVANCED PASS REWARDS ALLOCATION FOR LETHE -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold">階段 C｜一般＋高級通行證全等級獎勵清單＆「蕾媞專屬」最佳投入去向</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">不只經驗券！這張表告訴你每一件免費＋高級通行證送的核心、武器箱、17 星卷、星火、符文與米特拉該怎麼用才不虧</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded bg-[var(--content)] border border-[var(--card-border)]">重點：資源絕不砸在限時菇菇裝！</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[700px]">
+            <thead>
+              <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-2 font-medium w-16">等級</th>
+                <th class="py-2 px-2 font-medium w-56">一般＋高級通行證獲得資源</th>
+                <th class="py-2 pl-2 font-medium">蕾媞最佳投入順序與防呆提醒</th>
+              </tr>
+            </thead>
+            <tbody id="pass-allocation-table" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: S4 OVERVIEW & SCHEDULE ==================== -->
+    <section id="tab-overview" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-base font-semibold">S4 關鍵活動時程表</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-[var(--content)] border-t-4 border border-[var(--card-border)] space-y-1" style="border-top-color: var(--chart-1)">
+            <div class="font-mono font-bold" style="color: var(--chart-1)">2026 / 12 / 02 維護後</div>
+            <div class="text-sm font-bold">挑戰者 S4 開服＋蕾媞登場</div>
+            <p class="text-[var(--muted-foreground)]">同步開啟究極燃燒 MAX（最多 3 隻）、究極菇菇通行證、海澤爾的委託（蕾媞 Lv.101+ 領海澤爾機器人）。</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border-t-4 border border-[var(--card-border)] space-y-1" style="border-top-color: var(--chart-2)">
+            <div class="font-mono font-bold" style="color: var(--chart-2)">2026 / 12 / 03 09:00</div>
+            <div class="text-sm font-bold">創世通行證開賣</div>
+            <p class="text-[var(--muted-foreground)]">Lv.255+ 未解放角色適用，黑暗痕跡 3 倍加速解放並附贈永恆罕見附加潛能卷。</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border-t-4 border border-[var(--card-border)] space-y-1" style="border-top-color: var(--chart-3)">
+            <div class="font-mono font-bold" style="color: var(--chart-3)">2027 / 01 / 13 維護後</div>
+            <div class="text-sm font-bold">開放角色移民（轉出本服）</div>
+            <p class="text-[var(--muted-foreground)]">全帳號最多轉出 <strong>5 隻角色</strong>。⚠️ 務必把高級通行證領到 270 等全領完再移民，否則未領獎勵直接消失！</p>
+          </div>
+          <div class="p-3 rounded-xl bg-[var(--content)] border-t-4 border border-[var(--card-border)] space-y-1" style="border-top-color: var(--chart-4)">
+            <div class="font-mono font-bold" style="color: var(--chart-4)">2027 / 04 / 06 → 04 / 20</div>
+            <div class="text-sm font-bold">S4 活動結束 → 移民截止</div>
+            <p class="text-[var(--muted-foreground)]">04/06 23:59 結束活動與 30 等雅努斯支援；04/20 23:59 前務必完成移民與領獎。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-base font-semibold">挑戰者伺服器第四季（S4）4 大核心改動</h2>
+        <div id="s4-features" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <h2 class="text-base font-semibold">挑戰者伺服器常駐免費 Buff</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">經驗值獲得</div><div class="text-sm font-bold text-[var(--primary)]">1.5 倍</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">一般怪物傷害</div><div class="text-sm font-bold">+100%</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">攻擊力 / 魔力</div><div class="text-sm font-bold">+50</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">BOSS 傷害</div><div class="text-sm font-bold">+30%</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">無視防禦率</div><div class="text-sm font-bold">+30%</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">爆率 / 爆傷</div><div class="text-sm font-bold">+30% / +30%</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">格擋 / 冷卻</div><div class="text-sm font-bold">100% / -5%</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">259 以下地圖</div><div class="text-sm font-bold">全面副本化</div></div>
+            <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]"><div class="text-[var(--muted-foreground)]">260+ 六轉支援</div><div class="text-sm font-bold" style="color: var(--success)">30 等雅努斯</div></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-semibold">S4 每週必做作業清單</h2>
+            <span class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--content)] border border-[var(--card-border)]">每週四 00:00 重置</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--content)] border-l-4 border border-[var(--card-border)]" style="border-left-color: var(--chart-1)">
+              <div class="font-bold">① 每週挑戰者任務（3 選 1 領 1,500 硬幣）</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">狩獵等範怪 5,000 隻 ／ 完成 6 次怪物公園 ／ 完成 12 次符文每日，任選一項即可（補簽 300 楓點）。</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border-l-4 border border-[var(--card-border)]" style="border-left-color: var(--chart-2)">
+              <div class="font-bold">② 刷滿「挑戰者幸運箱」（每週上限 100 個）</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">Lv.200+ 打怪掉落（含黃金方塊），<strong>週末（六、日）掉落率加倍</strong>，假日集中打滿最省時。</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--content)] border-l-4 border border-[var(--card-border)]" style="border-left-color: var(--chart-3)">
+              <div class="font-bold">③ 賽季 BOSS「梅琳」與週王單吃</div>
+              <div class="text-[var(--muted-foreground)] mt-0.5">普通梅琳（270+）解鎖大師、困難梅琳（280+）解鎖挑戰者；有機會掉永恆防具與漆黑箱。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: PASS COMPARISON & COIN SHOP ==================== -->
+    <section id="tab-pass" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-base font-semibold">S4 各大通行證價格與差異對照（確認「只買高級通行證」有多划算）</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[660px]">
+            <thead>
+              <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-2 font-medium w-36">通行證名稱</th>
+                <th class="py-2 px-2 font-medium w-24">費用</th>
+                <th class="py-2 px-2 font-medium w-24">適用區間</th>
+                <th class="py-2 px-2 font-medium">關鍵差異內容</th>
+                <th class="py-2 pl-2 font-medium w-36">定位建議</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr>
+                <td class="py-2.5 pr-2 font-bold">究極菇菇（一般）</td>
+                <td class="py-2.5 px-2 font-mono font-bold" style="color: var(--success)">免費</td>
+                <td class="py-2.5 px-2">Lv.1～270</td>
+                <td class="py-2.5 px-2 text-[var(--muted-foreground)]">基礎菇菇裝、支配者墜飾選擇箱、5 張藍莓農場、400 張選擇真實符文、經驗核心 250 顆。</td>
+                <td class="py-2.5 pl-2">全部免費必領。</td>
+              </tr>
+              <tr class="row-highlight">
+                <td class="py-2.5 pr-2 font-bold text-[var(--primary)]">高級通行證（你的選擇）</td>
+                <td class="py-2.5 px-2 font-mono font-bold">900 楓點</td>
+                <td class="py-2.5 px-2">Lv.1～270</td>
+                <td class="py-2.5 px-2"><strong>18,000 張 EXP 券、神秘祕卷武器箱、1,000 經驗核心、17 星卷、400 暗黑星火、3 顆 7 等真實符文、6 張藍莓農場、269 水、270 罕見米特拉箱</strong>！</td>
+                <td class="py-2.5 pl-2 font-bold text-[var(--primary)]">全 S4 性價比之王！</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-bold" style="color: var(--chart-3)">究極通行證</td>
+                <td class="py-2.5 px-2 font-mono font-bold">900 楓點</td>
+                <td class="py-2.5 px-2">Lv.272～285</td>
+                <td class="py-2.5 px-2 text-[var(--muted-foreground)]">額外藍莓農場、274 水、海量高級 EXP 券與 272+ 符文／靈魂包。</td>
+                <td class="py-2.5 pl-2">要拚 280+ 困難梅琳再補買即可，不急。</td>
+              </tr>
+              <tr>
+                <td class="py-2.5 pr-2 font-bold" style="color: var(--chart-4)">創世通行證</td>
+                <td class="py-2.5 px-2 font-mono font-bold">約 750~900</td>
+                <td class="py-2.5 px-2">Lv.255+</td>
+                <td class="py-2.5 px-2 text-[var(--muted-foreground)]">黑暗痕跡 ×3 倍（約 4 週解放創世）、6 人組隊解放、送永恆罕見附加潛能卷×1。</td>
+                <td class="py-2.5 pl-2">若打算把蕾媞當長期本尊非常值得補。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-base font-semibold">挑戰者硬幣商店（每週 1,500 硬幣）兌換優先順序</h2>
+        <div id="shop-priority" class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TIERS & INTERACTIVE POINT CALCULATOR ==================== -->
+    <section id="tab-tiers" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-semibold">S4 挑戰者段位積分即時試算器</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">只買高級通行證保底輕鬆到 Lv.272～275，直接試算你能拿到哪階大獎</p>
+          </div>
+          <div id="calc-badge" class="px-3 py-1.5 rounded-lg border border-[var(--primary)] text-xs font-bold text-[var(--primary)]">計算中</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="rng-level" class="font-semibold">目標角色等級</label>
+              <span id="out-level" class="font-mono font-bold text-sm text-[var(--primary)]">Lv. 275</span>
+            </div>
+            <input id="rng-level" type="range" min="260" max="290" value="275" class="w-full accent-[var(--primary)] cursor-pointer" />
+            <div class="flex justify-between text-[var(--muted-foreground)] font-mono">
+              <span>260 (3,000)</span>
+              <span>272 (7,100)</span>
+              <span>275 (10,200)</span>
+              <span>285 (23,700)</span>
+            </div>
+            <div class="pt-1 text-[var(--muted-foreground)]">等級貢獻積分：<strong id="out-lv-pts" class="font-mono text-[var(--foreground)]">10,200</strong> 分</div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="rng-boss" class="font-semibold">預估單吃 BOSS＋賽季任務積分</label>
+              <span id="out-boss" class="font-mono font-bold text-sm text-[var(--primary)]">40,000 分</span>
+            </div>
+            <input id="rng-boss" type="range" min="0" max="80000" step="1000" value="40000" class="w-full accent-[var(--primary)] cursor-pointer" />
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <button type="button" data-preset-lv="272" data-preset-boss="33000" class="preset-btn px-2 py-1 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">穩拿藍晶 40k（附罕+傳說卷）</button>
+              <button type="button" data-preset-lv="275" data-preset-boss="40000" class="preset-btn px-2 py-1 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">平民推薦：鑽石 50k</button>
+              <button type="button" data-preset-lv="280" data-preset-boss="55000" class="preset-btn px-2 py-1 rounded bg-[var(--card)] border border-[var(--card-border)] hover:border-[var(--primary)] cursor-pointer">進階：大師 70k</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">預估總挑戰者點數</div>
+            <div id="out-total" class="text-lg font-mono font-bold text-[var(--primary)] mt-0.5">50,200 分</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">可達成階級</div>
+            <div id="out-tier" class="text-lg font-bold mt-0.5">鑽石</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="text-[var(--muted-foreground)]">距離下一階級門檻</div>
+            <div id="out-next" class="text-sm font-semibold mt-1">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-semibold">S4 完整階級點數門檻與關鍵獎勵表（特別注意：藍晶 40k 與 270 米特拉絕配！）</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">綠底＝上方試算器已解鎖</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[660px]">
+            <thead>
+              <tr class="border-b border-[var(--card-border)] text-[var(--muted-foreground)]">
+                <th class="py-2 pr-2 font-medium w-28">階級</th>
+                <th class="py-2 px-2 font-medium w-32">門檻</th>
+                <th class="py-2 px-2 font-medium">核心實用獎勵</th>
+                <th class="py-2 pl-2 font-medium w-28">蕾媞搭配建議</th>
+              </tr>
+            </thead>
+            <tbody id="tier-table-body" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const ICONS = {"eqp_arcane_wp": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACEAAAAcCAYAAADvANYcAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKdSURBVEhLtZY/aFNRFMazdZKWFCFFhA4RCiKxbimIIlY76lA6ChUU3ASHKthBCILYQRGKgyBFCl2k7hIC4lAodZNuboUuUnDRIRz5TvJdzzv3vj8p9YOPm9zcnu93z7vv9dVqJy9J+L/JB6lnTz0Nfrv9VZZXXnmYY4FFQQybG38ta7Oio/f3w59hLUAIc+X6LV+rUCGMgfNT7yuZADb8471BvebNbTW6lAcRCLHIFt54uBM+r9/4lvlNnkkEgL8/02jo54POmI6t1T358OO3rhnCxOGkxqJMyM6vDMDhI4lAwlqRQoiF7pGCeAgN5Q4igM0/snFnNzNnAe43jwohZiaXKl+O0AXIFsWuLYTtSsqEmG5c0poYCYKOlB3MJARB0BFCEIpzeRAECRvst3PDrZIQMC6BBUldJguR45r06iK9us/NKEDYE8+DyEPJOdy29uEEG4h/RXt1DcflQDek364ddMbskoyig8lDiFCE2PHT4n74TpuHlAphCMdoYYbz2fShtIgtypC5iY6sXe1G8xjtvIdgsI79NsxOKEhKeutYCAQg6Mvl7I4xx3n/m739Up2wY2UQ6yfnBrtm8OLUu1IIfxkYPlI31lv7stL8HL5z99cmX+pIsAsTDyIILTiAYLCdK7xT9N5GwbtntzI79yAMxwPJ2vwLT8p2w/9GaREUQwi7YMMA4INHgYDYDT9PBQj6zcXdsHt4afpFFNw9L9I8PV8ZoqwTUARSZITzUe0f174wVdYJKEAgwJtheLOy4R6kCKJyJ2xReZ4fmHIZROVO+ML049v5QOxOHkRrdU99rE4UGYfSz6UgCIC3LP92lVI4XHn2od4ewgJAlSDK7KFSTkDoOybeNatAVFEElmMVISzASUCMpGFoBPAXDo/uL9BnWA4AAAAASUVORK5CYII=", "eqp_emblem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACIAAAAeCAYAAABJ/8wUAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAALSSURBVFhHvZcxjtZADEZTUVKwXAAtLRIS3Tbb0UHHIWgpaDgAB0CiRKKgpV8hLkDNMaD5q+2C3pA3fPGfSWjAkjeTGcd+Y3uSf6fpXOb/pLsyz6dprvLz8zJ/muavb+6s7hmjzjt27e3zaf7+7o+d63swHUJjnKCMnzx41gO41oCQCKoN48uLq6YvHk9NE2oPZgWRmQCC69NHL1e7bXJ9M394+KoDCuEzgKR9wuyC6OzTxx8dAgCvaLdD3n+b59dfeka4YosC4RXBZ9qNQZbdmAmuBq8Q7rhl4/qm2RKQ591AAumTdcr0VyDpyJJUiD63AGfQLR/2C7aAUJ5dkBrIcYXQVhvXtmAsUa6dgVxeXK1AahYy6AjKvtqDUS1hgjQG/rDAJEY1I3WuSTQxyvPY5M6FYd7g6L279zskMZf5BtKNq/heyKBNCkj2SO48YVp2qsT7ZpWRPDGIzrJMOL29vV2dKBuWtVGZ2vwSXICakd4j1M26VpiqwAjEfX9mgbAUFQJ7M73qkZAO0bMS3x3mMkNczY67Z517gmvfJUCFGR5fDXCaUJkVU4+aGdYJ7tg1e885+6FmpEoDzx0ngHMEc84MmJFcI7ClsfcYs2bGhiCm0iYUIO/tAZs0mzIz4djAQriB3dLoOGGq6igDmTlLaelsWu205RW/X5rc0Q6Mdnlfs+B9gmSfnL3iQ84dDWCEwJ5rbWB3niAJcdgjudMRjP2B4kzbelpGENwfgyynxp1uwRg8M+Mz2R8jCE/PIYinIIMljLvNzAhhc44gVI/zLogvsgyS6U4YtQK4cyH0gdKkx7/QFpCW4vLRqzC5Qz/tWxDcWwp9HoOcfn/4EH88m5kK04HjM+DcVjnS53FpFhCDGQgIxlswzm1BmFH/fUgIfAxBNOZBfxKgNnCqMJl6IVKZy3+wMnsjEKTDNN2SAM3M4Th3niVL5ZkjCEWjf60r+QU2jnj7dSO1NwAAAABJRU5ErkJggg==", "eqp_genesis": "data:image/png;base64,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", "item_cube": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACMAAAAjCAYAAAAe2bNZAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAwFSURBVFhHbZgLTJTHFse1McbYpCaNJjY27W2NtvVWm2jUEQVv9d5VRGtFqqJXCyKCila54lsR2F0QnyiQUhERfIJKERVUfKIFH6DyRuUlIMtDdxFYPr5v5/vfnGGXrugkJ2dn5szMb+c73/nmTK9ePQoAkn4AhgEYC8DJ+rs39WlYt/ROiEUfkxGjJAmLpA64SxLGyjIcAQyxt/3A/CR9AQy0yicA+r9jaGdMC38NYBYANwDOAAYQgIahTyhD340M/WLc8ElzDZzbTQg0t8DfZIBLRytcK3IwiOys9t1QdiD9AXxllc9sQD1Z7AcMAPATgDVcxYbWtxhHAKEMHwcxDNzBMCRyLr6rfgx/0yskNFdif20R/GuK4BG9EIPJjuztoezmHWXd9RHWPy2AerLY/4PecicmcBVhioJocwvWJW5p+3obw9fBDD8EM9kpco7iWnqLxzeWq/fKH6hJ5dk8NusI99VPxmiyC2DGwTsYPrFBGV9jEICp1j85GcA4AN9bgQa9B2LzBxpc/FfLkI5WHtxpVlNbX6vn7hyxzNcxWRPCpEVaJv92aI6yq/Aqz6krUstJP0njmbGL5e3UT3Y6Jo3ZzNqHBk83fVZw3TxcaueeFgvWWCzwADAbgAbAGABfkJ9+EIR8grY5dDoGlz+ER1uzerutWc1/eonH6x35xhAm7w1m8jF6qj1F6ygnUr+W8Q06Ji0Jc5SnXQ5VXJqroTe3ILrTDL0iw99igSeAaVYQcub3QPpY/eLTQNb61U4mjY5ZrLhWP1avvG1SDVWP1LI/FllSbQtTaX/5BC3FmWi6e1SIrU8/UTmpc1Ai4ryVsIocNbX5pXrTWK+mtDbxuI4WhHa0wt3wSoCIt1TA2L2CfaIY+u9jGBTKMJx8Qs8Ud62DZUNqED9X/0xttIegcinjV6Rf9cTru3FCU70n1OM0XvKqRK0yPFOLGsvVbMMzNanyPnxvHcQwWs/q4F0hgDy5qgIfH/JA/20Mg4KYeYSWmadpWaevjsmh4ZOV4z0hzl1fgIx7Hrj7dAVyCv1wv3C10FlPfUU79feEqingdcXX+f00vbJr/wzzLFqH1rM6t3jbaAVn2QzXmmI4Jq6RftA6koNaVoUwJaInxIk7rvjzoTuulnkg67kPOo0XuvuoUJ3aqZ/syL4nlM5BOUjzBzFZs5O1D9vIMOA0Q5/TBCN1YJTUDq+3zYioLeLRmYd42P4ZSqQ9BJUzT9yQWumOjOoluFWzDPLbVNGeX7+uW6hQO/WTHdnTOBuQDarrBbB4BLLOccEMn9l2p5csY4qxDpqqJ1hRk48TtfnqExpgLMsWkx96+B+hk+vnQmo9IX5nNXkLXfx6HQperxW/SVPdvp/saRxB0DykK9P2dTk44xv1DBqKR/TmChiuYpPUziOMdYh/ka2eyk3ht8n48pb5aKstFZNSOfrCBafezEGKcR4yTP+FRUoW7Y/erugWKtRO/WRH9jTOfmdu6Dy7QgCTw4KZ4qZl+O6AR9NAcmSCCe40I9FsVO+0NKhljeXqKxuMTcS/bCzH7oLJiK2ajjNtc3CxbQG4fKoblgrVqZ36yW53odM7EDYRO+OgHAyfqiyJmiuNvRyGz4sL8GkvxQyX9tfYanqF002Val5Tpdpgg3kav01MdDvMSwgBUUzRFzvgj5ppSJLmIFX6BWnSPKGpTu3Ub4M446MRUpW2Dzf1S7thMvbwjNzz/HBVHgJbDPCxdOCXXve2oO+FQAw5v0XWnN/OAy9o+WUbDE22+cIYbLo6Gr5Hv0X+se0C0AalK50AfamDiDOkqU5jmu/G4dwqZ5xfPQOLQr6Ez+FvsPzgN6i62AVE85fd5kVVD9UMQxmPfNuINbIZs3vRaxXImgaGMmm0jkleOgf5sA0mZuVs6C9Pwq4cJ+wqcERwPoN/6kgUJu4QYDaovyNwHM6uckbqbzPhHTUU6y78E/4pIxFw+gf4/z4KOrcpuBXaBXNyrZKSvEHemhYia65Ftw815GLAezAhTI6xwejCJyPmiovwh9N1rkhsnoWDtT8iqHA8Vp35VgAcD3DDg+i14lEQyOK9X8I//XvsyB6DsNwJ2JM9CVL7A4QcdsDuhRrcCvUSMI/O80cF6fxU1QO+vbna4t7ZionvwdjvTIR2Os5ccMedJ77vOGqCcSaCnzL4Hu8COuX9byT5arD82DCsvzQSoXkMspQDyfwA5tZHOHZjJqIOa7D/V2fhezR/XZFa01jOc031aorZxPeqFvi9B2O/M7FBrkhPXiYAHj9dj4IX65FVuVzUo59rsPPueCyLHC5gFm39B9adGgndzfHoNN/Hi/o9uF60CBXPI2FqzMfxqDk4tNQFd3YtEzAVD3m5oYznGGvV5HajgFkjYOgr3QVj8dQzpRsmfus8XI/vih9l2YFCl5RsFjqp5BfsvT4FfntGCphlG4djR8I4RF2ZijZTHrLzvGBqysej6yvx+lURkvcseAfm9DrLuaxYvr8ih2962wBfSwfmd8PQ6U0/0eJ5wEWJtcEcC5iHzOiVXTDXglD/aA9e5ulF/XKWJ2LOzsSmoLECZvWaUQiP/hcSzs4WO1FbeBTFmf6oup+AxpelSA5agAN2j0nHlGj6JIRpMCZzP75oLsFAcXQgmJiFneOu7OdBhVd5ng3msN8cXNy1FPePrhcA9uXmnyuRGOMGbcBkpG2ci81e4xGlm46k3+ehua4YTTUlAqKhugwZ4R44ueGXdxw4YqYSo52kLA5hHaNofRGBE2LRryxHGlVfhuDml+qDNzVqvX2cObt9EdJ3e+NBXABMZXcESGlaEDIPr8CpsPnY66cRMDvcHRGzYSaStPORGeklIEquxeNauBeSNy/AkdU/o/riPpxf7SJg8v7kt2/8zgPPbgLT/tTQBUOH7s52bGszIsVkwIM3NaiywdgiMAFlhHsjO+Z/yDvW5TPp+7yRtNMdB32cBUyQmxNi/GYhcYMbGqrKcCnkV1zYuRhnNi9AnF8XCMWYc34zBAx9kOtLca7+GTY1V2GC4RUG9FIULJElBJlNiHvbqN6oK1azUoMsSTSAni8BRS2fidObFyBl52Kk6Zbiot4L53cuxuktC3Bo+QwR4gN/noyoZS6IXTUbCWvnInGdG+LXuiJ25ezuYGcDeXSOZ1U/VjObKtQTLQ0IltrhLctwokPLHNWCVVIbdjdW8tC0UItnqJPFz/5wZYOK9pkloJK2ugt9cuM8RHq7dMHMdkKE53RELpuBaG8XIdq5BOHVDUHy/J5a9DCZJ95P5ptflfKtbW/gb+nAQkpdCGaqomB+uwnT0g9iWNiP5u/tj506piT0hCIAirwk4jGuchbnlAMe03DAYzp2/jxZfIMI4qOPeouxoZOUxCMeSnR+Op2neWptId9e9hecjPWYKMsiZRlLMJTdfXEpBf0/dCAPZpaAPVOUiPtJvKAnFIGQJhjaHQIiTXWbbayHnKZ3UPbTPKGTlIVHPGWXihz4tDZhW0cLPI2v8R0lcMRAMB/bJfXvpSp0Vk0K4AG1hTz/TY3aWP1YrbUt9OTYVjw9tlUsnuzXJba+umLVYChTq59c4hmRrhbvrjOvNJrmPbESg5tqMMZsFpklXRR8LpI4W87yoSSOTu8hUzC09BYPMNWrFLqLKh+qOc/v8qe3/rDk2Ba2l0g3ObnoOs81PFNLmsp5blOlerUgna8In4lhNJ9IDhn60g2GNeEfDmDoe7l2z/TWn+X2uxHbMsRo4NvbjGpKS4N65WWeGl+Vxy9nHeFxegc5KITJu+iATVrH5MAwR3lt9klLRHOFmmGqU1NaGtUEUwMPLL5jHkHzfeAigLJJugwY8A5MDyAB1dSIoZ1m+EttCG8z8ojaYqxtrEDMX8e5X5ijPIvOsSFMmU9ax2QX8rVULTSUzra94bulVgR2mrHO3A7NsxL0f1by9/x2Nx7kJn17snQXO6NRioJFcid8Os3wMRngbDLAP+8SnLQMQ+lAHcwwgjTV6aqErkQo45DasUySsFiRRZJPtw/iEqk7r/57nXfa3itWA7rBoreNnGwaBaYWE0Z3mvFTeS6+oOdvvfIYQNp2J0M+Uf4cg6y3WBOtdzF09UGXQzRnz+VE+T+njCNhZd2CxwAAAABJRU5ErkJggg==", "item_frag": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAgCAYAAAAFQMh/AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQQSURBVFhHrZYBeeQgEEbXQizEQixgAQtYwAIWsIAFLGAhFrDAvZ+EbJLuXrd3pd/7kk2zvJlhoH38dJjUnsT2sOGE3/j1YfJJuosv8t8Ud9mdd/J/FR+TDUE53d95Jd75eFh9URO8El+ZeP7kjfijzIf0G/EEMyw8Nxa4Lrw7w4R4Mjfpb4i70JZmwYFHLBzvWr63wIx0uout+4u8v/xeLKmR0K8txrUlyKG05HKLvOv5ngPLPEuXn6Qdu/FldPEuv4m1jsaRYULoS4sEEPgcFIDENrVY1lYgM4dFOIPk08fiQ/oUz0hcri2TbaK0QeUFi9R7fUacEQvm8AglXxDOsMl3sXsrv5Z7QrCQKcm1yn0EratFJpxLiCPPA9kDwgiSO4QWFmSThGcuY2Q9xEw8g6mt4W2kzcRk51NlsTesBVdbyG31kVJ7liO0HBM9EFp0juDsV/kxmPcihgkWZSWpBtkVF7vkIBKEkNyFWte1EedzlMwSOXpkF/uB2eW886A5dA3IJZ1B2yQwU5/Mcycx67oJufZAuE96FikNb+bcKveF61rXtibmQLbANKSHmBI9CX0/GqTaJimVrdSS+URkXEshkF0c6bwqYdky975VsitIcqZKPWvbLMxDKoLkvfM2sQ6AhQwiGWl7ZNZs1cSUsXfZKDOlZQG3tVYwwu/rjqSLoycerbflddMWmCQcPDc6YhrDIim9WRDzvAYyVRmZ+5ArEGMbWZI9AURIEivrXZxCK5IjDogsXORPMfuODI0Og1xoJr4osdZPcqESKztJBxJ7x75Tt3MfTC3RtZJ8K8HWhERiZW3gpVjMZO0p77a2SClXX9eg5mJyz3Vsqf4OZU88ywQUte6urtHWQgAZIiCuQzw/xXRbZ88aDPswIFud3xpLE/c1FQhV6oBQJP1+l2ZOHA3KLrGkPiIFSl0pdT1lPMQbExjkngNAB0KBraGQ9j2rcgoCEAqqdzbvqNzKXJsQWZCwVwUpzIC4Iq5fxDNYCGyLBFlXtkmXZyRqIgm6hIz7lecakgbWu9/7nq3ZhYNvxR5hvIBAcmWYEHapGk/Z01DKkkOjKpB+ePhq71J4DO5iHW86Xy0HQNTW0pXt4SH28xmc2MtNI2UmSpLqR0GV2LMd5f0iFXexDnLJZ9aN/MiCK1KdPp49ScOQ8E7kM5ME5HRCz1iZam0N97oO6QsxHXawibscoRojkbVDuiC17M+wHwiCrDg5OZmQsOG6WIFoXY9m2rlK+1l9FoMbEMBxvhIIogWx5UTyWXCer/wzQHkl1R8FSf8qFMd4Jz4f6gLxRLYz8gWpXfkXSOXkqkC+FYrLOEvP44V4k2/oBEJ08FY2+PF4IT8C2ISNiQf/KbuPF+K3/JpU4yfiz8bj8QecsjAAbp7koQAAAABJRU5ErkJggg==", "item_honor": "data:image/png;base64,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", "item_node": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACYAAAAmCAYAAACoPemuAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAATpSURBVFhHzZgNkaQwEIWxgAUsYAELWMACFrCABSyMBSxgIRZy3+uk2UyGmZ3Z26u6V/tqgITw0en8sM1va4jR/N/pEzCvW/qficZbOZ8+VQlT+319UJmGe/wSLAPYC1TONX5TczD3IU64t/MnAkDwtbtc/IF0EzfXDjEuVj6HFk946/YYui1udu1CGWLKnvPviHONT0SY8Vh4usXIX4whxBWIBStEaj15DnO3hI5ftWDSw/GKt8I6/zYnr6W3AQbPhZctxJ0H76phtbKO4zgBhzUInEMDE8Sx8T76xTvurfDHinEQTPbaHED1/R2QJKjSKgfOALCASqdU+CulPFsz1M2uVKqh3Ko7kJCAlFakf65xDY1ypV3CCNBm/gBqWdYrsMDI+WFeIUHRDT1OiT0MSmo7vt0s901XMOM4nbZ7cWCk+DFtjpjDDyUoPGADkcbp6yEDkIJ7BlNCXcnaWMNCT2iq4fQNZai+hJIEME7zCXZll+rIgnP5S7hVDtj8CViHDw5zk0lqTFGySMzBQJq2NdfyB5dgUgnmdWjr+ykDoBbb3FTLGzu7CThBkdcPKh9c5qPkZbLKVIe2XgwGQkq/rxzlJu5VNuaReBat0lftqQ23ynn2IIRrQd0vaeRcqXzYGTXAlo25HHnkynrrmqaLK1VgL3KNviYZ3wJTgwbWdTYgBCewso6grA7t6bxWBTa+Ahta5c03byhv2KYPIjbOsx0LpIZyMP3WKqC05t4t+CYGubld4/QsYnpYCebzFo2lBwOmawK6gpLrqBVg2p3cz2cZSrvHvj/i1N2iSvOt913jcPu+34MVcOrWEsrL/ZpLbeXyA3f0VCOfKsFYz7T73AC0m55BSRs5dYLpATL5ZqZ7z2t0c8Ns0TA+ekWTZUmTx0o7VneNS3uLLQFpGHjcklWAdXgEbgFu1/aU4jsoRUkuIyarXFLy13OaurWReZ/utpsVt2ZZBByaYHs7bT77NtgORpvSBzAtKjNwG2CHwz1z3T2CUjRKOM+5Em7UYi4wdipUCYBor9e3h23Z78AczvfjK3AWNYfzaLkdzKPlEtSCddWhTji6tVPCJ0gBadOpnbGBAaqI0bKaR1dgeohDqevq7tPutef8SgJTyQMYbdmuVzlHdgDg3Siwr258AqYvlgXfarATTvMXD9rokispWgN1ZwbIAxhzFqPv1pJuGcj9EiwNgBdgcr9uliPPpO4dqSdfgOnjZMC2NmcQAbmNyQRECZYGADMC00boSVgb/m51BVDLRbQEJHBBaImyqJFTFVjA+gZ93CAmyHyCgHCXYAtQE2E/2PNHW6pk5QdJXKa8A7kdRBFTdwuSx6T79ZuOtWi/3vdnKNnzTIAWapaonolvxXvLOq2JshnHS6AabN5YTzlX/WZJG0/lqOro2OC+UwGWryTZUgEcM/PEPDMzzBdma/tSkmso2cFkg2J5xfqGrMHSHqzu0re1k5TkM2BmurYHWNsU+76Ur8CsjHTk/vRC+QPZnBbuxx3F21IENZT1HxzcMQmyy22JohrVf3VmIM9/EziYnack18QpD8BNgCq35L+AkhJYGsqsZcNmX1BNDxyRkzvyT9+eK7CWR+YElR6e7tc8lSzuX4A6zSKrbwL/vHPr40XugNX8pGiom7+mg/Ll3L8pgTiYfkv7NYO5ikb1kuanapo/tHQeXsozEq0AAAAASUVORK5CYII=", "item_star": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAfCAYAAACGVs+MAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAKqSURBVFhHvVcJkYQwEMQCFrCABSzEAhawsBZiYS3EAhawsBbmqidpmAzkjr0vVV0hkJruefLQdV3XiaReJA3oMf73JpJGkVdCb95B0IS+nl23Mi+IpOUGMK+2l8lTEm3odYyITOXd5OZ7woTXd1E4DiHZc9s0EiDZI+BIT4QhBFnmSTFNUx4vi/TrS3vMGcdRYYREFdGKgPM4WkIYnedZDaZU4/nIRIvITj4Mgwp7PntZ11WGYRcRSHKqAU9Oj0AMUEQ21Mkr5p5zIYDfIWCeOwXIjYCFRKdV4Mlp0APfQW57EEJs3/cVQkAqMnwEKGCv0PIx59OQI8x4BzweR1oQYj4jBRBg30EAnwt5roHDW6RgezAKJTxKBGPoYZBYphxy9CwweE50cauKzhDXq+AQAPIXqpzR0GrX8BVvABplzm3YiRh7FaBCMunW3AfYCjG91/AzlN4Tek9gbL8rcUhWQC62u80KoCeeNLf6HaKBeb8hYE8B80kRDL2HJb8QoJub5/m0sQitgJYIT94QkZfc3VYJKIZozBYge7xHwXoBXH7fSYPWgWKMJwH0ms8UazceCKCNt9NwqoMx7t6QHGOKYAQAjK0IE4UfpMEIIDnhxxY/XQ2aBivgXVjh3xFQ7YhXIrgN68EUN92ymfe3BBSyq6vVZvOLaJDQgucFyXfUAq5rwB69V9ALRjn/7V3gTfLrVWDJacyStHo+K3E5+Xx6boWfhUZy750d8x5gT0Y9L8pS87gK/+nyw6UGAnjSIvakdsfjKuFGhGfFsQnp5aOQB5HXWuqt3yOgF8iQKuKvSD0owtaBvflkESDX2zdE6K14rwHN5xgrUk9sjbdQCu50AbmMwKGsvQoaxlto33oOEdUFmB9a+8Bt461WbH/5m/dnrfWb92/tswh8AJaP1sUc04EIAAAAAElFTkSuQmCC", "sk_6_janus": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAMESURBVFhHvZdhtaswEIRroRawgAUs1AIWsIAFLGAhFmIBC9cCb78NQ9MQaPvjdc6ZQ7rZ7AxJgPRWYP0Rq1hDXH5CtJLkE95xhRjWNczwb52nxCkmzmHx3/R5ThgT58HivTPHOMcXE2/FQQxJIBcHy99mYouTU8M0PpxCbuKtgcX6IcUfj9a5G1iTAcU9ZrnRpoJZKGdAJk4NLNYUuWuJSyBuUysTEicGlKdxy2I1jPkMcK0aQJQ1nKdEDOwFl+DUb025eJZHDdWj9ukM5OLlnXHXKjiPtuFgYUB8Ch9nSiaqBnJxoM21CyNgwmFI7NvwQvpjtFkz5kaoQS0gE9Ul0FSRNNmmyUnBvg8uLNBu28HYOxFumn59dMHb/RAOdWQAraoBJbKGORQ/M9A/kihtTCg/BzUVrxqgQxvodru/UCAHYRdvwiu3WciFyzqqT05lE4a1axtPHMfZOfSjkxh9gMEI3u+2xu3kV0hM4mUd2PfTXgetqgENKkGMPrmXaHPvnPpN36d1DgbyQVyjxYIl5bHcRNOYsP2GmKiJc52n6CzrXBpwYdvFTBtGgAbKAOMAbzlM1AzMk92p1YG0wUcGEKWNAcyAmgHEh2E8GGAc+LN+xiEe7YsJLg2w4ZRULoE2owz42tvv2hLIAFfE+SaoDrGqgXL6csi1xNtm2DcgTwJXYrmJd3WqBvT46PFjgAbp8UGkM9HcBG1iMlA+hty17vz0MdRgSGJOxcnRi6h7WFF77bq4tSHxT+scDJSv4pyKIyDIBOT9n/e9q3P6LTj7GOnjUhpAGA5dPPR9/TF69znGBKQ4HMck7gaG+NJH++pzjFZlE6aOfRY28fJAIiNwMDGYx/a8iwMJ74+DAfDNkWya2PU85wg9DZZ5WtpcHBwMzNtZDRMig785lOYzVR5KReFgYBw47z3P7U+YiMUp9smxnByJX6G6BJhwI3Y3kLvSmZ7Z+PSPCbnvkBsAuwmQjNj7fey2CAbSGpYmXLz4a0buFUpxwTt+QbSS5BHq/N/ccLv9A28Xr8xLUjrGAAAAAElFTkSuQmCC", "sk_c_dhs": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAOESURBVFhHvZZhtaMwEIVroRZqAQtYwAIWsIAFLGChFmIBC1jI3m8mQ1MCZ9/+2HfPmZOEDLlfhkD7OCn/Ulwqv9P2K4GXW35kE3kbc95XxZJNjOvImrM2KXYyihgjzcd1y6v6NnbNa/qCcHNMI9EAWohteorvmbvnIw+dh5nvb88FHpGftWb0bRxy2BriA1BDBICEMcE8AMQyaJxGgyHyPpVk3WsbKP2zeRm3AKiB8J25+azOJ7i2JM3relp6h7D7AClGxexQda0FiOQGYjtKbSDFvOtlqjAImR4QqDI6FNeS1pCuAeKmCsLM9Yy3+aV2tdYrwmFdDYL2uwplnVpcM3OvagvAZH1zgXAAfzMwOeDOca5Crdp89/WvK3CC8NLrVeK5y8QBvH82vwW4MEcXh7CF8N0veRll/AWBsR++/U2uAxAOUL3/Yc48svElAPqGCIBtHQ3CzZO1Y//M8/jya1p8GTtr01ydBdZJzCsQYyoo3QCgDwQAmNNy2vfEzvnwpDws3u9emE157ICuqlA2oY4vG+a3ACQcKq+elb/T4vrqDYMZRvjpT8fOicsqsPuTOboGqCDOAPvGm/ABsNC1GmDSY7G+jAyAs3JhjloAEioIP0yYTDpogwHx3K8iTA8AxacKPnfWNUCBcPMt9zxXdqFFuu6V+0ULD34uiH7Sb4Gux70AYEx+9F+2Vqv7R6CFAiDNXZ6Hl1XgqbxVZQdgVjUwH99LAxGH0aqhcQNBntQCFJGMsX1e1RKYs2MzkvpVr+a22TgqUQPUVeDaAVBy0CWAHxw3tmenoM+iATBv/i1n91zf3/MtgBkHAPPVGfsxwAGh3QBgZZ/13qtVcnlb3Jy8+hzUANb/CYCZl8UC4KWcSbvEmAp046A/X7u175JP1Lun5RVlzV55xFEJ6fYMBEREDdB1nQy1EPeUNsw9382JMOcAYzzofsIgpNsKTG/9xlcQYb7tm/V55t/tcOTSjzFrRPAqBwTrowYgzIM0ILgxAGgxjcCMr2SY8wjCNOm3w835GV7/DnA2p6y1eQDUwXwEP0qY1uHr+IfMAHSGbgHO5iwYpgFQGxLx4UKR3wCgspm/AoT5FYAZFjMT/QuAgNjVcg3V5raO9E8A591+mUdIYfgx53Dvdn/a91sAdBzEz6KebDcw/iFAhJuXT7vMCTffGvOQTfxG4OWWrWLyf0fR4/EH7UqlkiuBg8oAAAAASUVORK5CYII="};
+
+    function iconHtml(key, title = '', size = 'sm') {
+      const src = ICONS[key];
+      if (!src) return '';
+      const cls = size === 'md' ? 'icon-slot icon-slot-md' : 'icon-slot icon-slot-sm';
+      const dim = size === 'md' ? 26 : 20;
+      return `<span class="${cls}" title="${title}"><img src="${src}" alt="${title}" width="${dim}" height="${dim}" class="ms-icon" /></span>`;
+    }
+
+    // Header KPIs
+    document.getElementById('s4-kpis').innerHTML = [
+      { ic: 'item_frag', label: '高級證 EXP 券總數', val: '18,000 張', hi: true },
+      { ic: 'sk_6_janus', label: '260～270 藍莓場', val: '11 場＋269水' },
+      { ic: 'eqp_arcane_wp', label: '200 等武器箱', val: '神秘祕卷直領' },
+      { ic: 'eqp_emblem', label: '270 畢業徽章', val: '罕見米特拉箱' }
+    ].map(k => `
+      <div class="px-2.5 py-2 rounded-lg bg-[var(--content)] border border-[var(--card-border)] flex items-center gap-2">
+        ${iconHtml(k.ic, k.label, 'sm')}
+        <div class="min-w-0">
+          <div class="text-[var(--muted-foreground)] truncate">${k.label}</div>
+          <div class="font-bold truncate ${k.hi ? 'text-[var(--primary)]' : ''}">${k.val}</div>
+        </div>
+      </div>
+    `).join('');
+
+    // Tabs
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        tabBtns.forEach(b => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        tabPanels.forEach(p => p.classList.toggle('hidden', p.id !== `tab-${target}`));
+      });
+    });
+
+    // ---------- TAB 1A: 1+4 EXP Voucher Jump Table & Simulator ----------
+    const expJumps = [
+      { from: 200, to: 205, cost: 292, tag: '別吃券', col: 'var(--error)', note: '領完 Lv.200 神秘祕卷＋5,000張券（存起來！），開 4 倍券打 <strong>4~5 張草莓農場</strong>秒跳。' },
+      { from: 205, to: 210, cost: 461, tag: '別吃券', col: 'var(--error)', note: '草莓農場進行中，完全不需耗券。' },
+      { from: 210, to: 215, cost: 428, tag: '別吃券', col: 'var(--error)', note: '草莓農場進行中，搭配精靈墜飾 (+30% 經驗) 效益極大化。' },
+      { from: 215, to: 220, cost: 753, tag: '別吃券', col: 'var(--error)', note: '草莓農場進行中，順便解完前期 ARC 每日任務。' },
+      { from: 220, to: 225, cost: 1241, tag: '別吃券', col: 'var(--error)', note: '4~5 張草莓農場打完通常會落在 <strong>Lv.225～230</strong> 之間。' },
+      { from: 225, to: 230, cost: 1910, tag: '練圖優先', col: 'var(--warning)', note: '副本化阿爾卡娜開 4 倍券＋怪公很快就能升上 230，上 230 再領 <strong>5,000 張 EXP 券</strong>（累計 10,000 張）。' },
+      { from: 230, to: 235, cost: 2836, tag: '速推可吃', col: 'var(--warning)', note: '不想練圖可從這吃起；若想最大化省時，推薦開 4 倍券＋每日怪公練到 240 再砸券！' },
+      { from: 235, to: 240, cost: 3783, tag: '速推可吃', col: 'var(--warning)', note: '速推派從 235 開吃：3,783 + 5,073 = 8,856 張（前 10,000 張夠直升 245 還剩 1,144 張）。' },
+      { from: 240, to: 245, cost: 5073, tag: '最推起吃點', col: 'var(--success)', note: '<strong>【最推方案】</strong>240 等一次砸手上 10,000 張：先花 <strong>5,073 張</strong>秒跳 245，剩 <strong>4,927 張</strong>直接灌進 245→250！' },
+      { from: 245, to: 250, cost: 6739, tag: '強烈推薦', col: 'var(--success)', note: '灌入剩餘 4,927 張後達 <strong>73.1%</strong>（只差約 1,812 張＝1 天每日＋怪公秒升 250），上 250 再領 <strong>8,000 張</strong>！' },
+      { from: 250, to: 255, cost: 4000, costLabel: '3,363～4,603 張', tag: '必吃秒跳', col: 'var(--success)', note: '<strong>250 經驗曲線紅利！</strong>用剛領的 8,000 張立刻吃 <strong>約 3,363～4,603 張</strong>秒上 255，還剩 <strong>3,400～4,600 張</strong>！' },
+      { from: 255, to: 260, cost: 10831, tag: '全數灌入', col: 'var(--chart-1)', note: '<strong>200～260 最硬門檻！</strong>把剩下 3,400～4,600 張＋其他活動 EXP 券全部砸在這，剩餘約 50% 靠副本化利曼＋怪公直破 260！' }
+    ];
+
+    document.getElementById('exp-jump-table').innerHTML = expJumps.map(j => `
+      <tr class="${j.from >= 240 ? 'row-highlight' : 'hover:bg-[var(--content)]'} transition-colors">
+        <td class="py-2 pr-2 font-mono font-bold">${j.from} → ${j.to}</td>
+        <td class="py-2 px-2 font-mono font-bold text-[var(--primary)]">${j.costLabel || j.cost.toLocaleString() + ' 張'}</td>
+        <td class="py-2 px-2"><span class="px-2 py-0.5 rounded font-semibold" style="background: color-mix(in srgb, ${j.col} 18%, transparent); color: ${j.col}">${j.tag}</span></td>
+        <td class="py-2 pl-2 text-[var(--muted-foreground)]">${j.note}</td>
+      </tr>
+    `).join('');
+
+    function runExpSim() {
+      const startLv = parseInt(document.getElementById('sim-start-lv').value, 10);
+      let rem = parseInt(document.getElementById('sim-vouchers').value, 10);
+      document.getElementById('sim-vouchers-out').textContent = `${rem.toLocaleString()} 張`;
+
+      let curLv = startLv;
+      let pct = 0;
+      let needNext = 0;
+      for (const j of expJumps) {
+        if (j.from < startLv) continue;
+        if (rem >= j.cost) {
+          rem -= j.cost;
+          curLv = j.to;
+        } else {
+          pct = (rem / j.cost) * 100;
+          needNext = j.cost - rem;
+          rem = 0;
+          break;
+        }
+      }
+
+      const out = document.getElementById('sim-result');
+      if (curLv >= 260) {
+        out.textContent = `直衝 Lv. 260 畢業！（還多剩 ${rem.toLocaleString()} 張 EXP 券）`;
+      } else {
+        out.textContent = `Lv. ${curLv} ＋ 約 ${pct.toFixed(1)}%（再補約 ${needNext.toLocaleString()} 張跳 ${curLv + 5}）`;
+      }
+    }
+
+    document.getElementById('sim-start-lv').addEventListener('change', runExpSim);
+    document.getElementById('sim-vouchers').addEventListener('input', runExpSim);
+    document.querySelectorAll('.exp-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('sim-start-lv').value = btn.dataset.expLv;
+        document.getElementById('sim-vouchers').value = btn.dataset.expCnt;
+        runExpSim();
+      });
+    });
+
+    // ---------- TAB 1C: Complete Pass Reward Allocation Table ----------
+    const passAlloc = [
+      {
+        lv: 'Start', ic: 'item_honor',
+        res: '菇菇＆高級菇菇箱、經驗4倍券×5、名譽勳章×100、透明包',
+        use: '直接開 4 倍券衝 1→200；<strong>100 顆名譽勳章留著等星期日內潛半價</strong>幫蕾媞洗第 1 排「傳說無冷 20%」。'
+      },
+      {
+        lv: 'Lv.200', ic: 'eqp_arcane_wp',
+        res: '<strong>高級神秘武器箱×1</strong>、航海武／支配者墜飾選擇箱×1、<strong>經驗核心×1,100</strong>、EXP券×5,000、4倍券×15',
+        use: '① 神秘箱選<strong>祕卷</strong> → 因此選擇箱<strong>必選「支配者墜飾」</strong>（別浪費選航海武！）。<br/>② <strong>1,100 顆經驗核心全砸蕾媞 4 顆職業 V 技</strong>（順序：連鎖命令→阿茲拉斯→聖殿猛攻→瓦爾加爾三叉戟→異界女神）。<br/>③ 5,000 張 EXP 券先存著，4 倍券留給草莓農場與練等！'
+      },
+      {
+        lv: 'Lv.230', ic: 'item_star',
+        res: '<strong>星力 17 星卷(160級)×1</strong>、附加稀有卷×3、經驗核心×50、選擇秘法×100、EXP券×5,000',
+        use: '① <strong>17 星卷貼在永久裝備</strong>（如剛領的支配者墜飾或跨服拍賣拉的頂培／黎明飾品，<strong>絕不貼限時菇菇裝</strong>！）。<br/>② 附加稀有卷×3 貼在副武（濃姬羽毛筆）／召喚師徽章／永久飾品洗魔攻％。<br/>③ 手上累計 10,000 張 EXP 券，準備 240 等集中砸！'
+      },
+      {
+        lv: 'Lv.250', ic: 'item_cube',
+        res: '<strong>暗黑輪迴星火×400</strong>、選擇秘法×1,100、<strong>EXP券×8,000</strong>、名譽勳章×150、經驗核心×100',
+        use: '① 8,000 張 EXP 券立刻吃 3,363~4,603 張秒跳 255，餘額全灌 255→260。<br/>② <strong>1,100 選擇秘法優先衝過 ARC 1,320</strong>（利曼 1.5 倍傷），優先補阿爾卡娜／莫拉斯／艾斯佩拉。<br/>③ <strong>400 暗黑星火全留永久裝</strong>（支配者／神秘裝／漆黑）洗高 INT＋全屬％。'
+      },
+      {
+        lv: 'Lv.260', ic: 'sk_6_janus',
+        res: '黃金靈魂包×2＋一般靈魂包×1、<strong>賽爾尼溫 7 等符文券×1</strong>、選擇真實×100、<strong>藍莓×3</strong>、史詩額外券×5',
+        use: '① 秒領 S4 免費 <strong>30 等雅努斯</strong> → <strong>自己的靈魂＆碎片 1 顆都別點雅努斯！</strong>全砸蕾媞六轉（起源→瓦爾加爾/聖殿/烙印精通→5轉4強化全開 Lv.1）。<br/>② 馬上打完 <strong>3 場藍莓 → 262.42%</strong>；史詩額外券留著衝 262→266！'
+      },
+      {
+        lv: 'Lv.265', ic: 'item_frag',
+        res: '<strong>阿爾克斯 7 等符文券×1</strong>、選擇真實×300、<strong>藍莓×4</strong>（一般1+高級3）',
+        use: '先吃阿爾克斯 7 等符文撐高 AUT；<strong>4 張藍莓忍到 Lv.266 再開打</strong>（266 打 3 場直上 268.26%，留 1 張待 270 湊 5 場！）。'
+      },
+      {
+        lv: 'Lv.268', ic: 'item_node',
+        res: '<strong>成長祕藥(200~269)×1</strong>、選擇真實×300、靈魂／碎片選擇券',
+        use: '<strong>立刻在 Lv.268 喝下 269 水</strong> → 配合燃燒 BEYOND 1+1 直接跳升 <strong>Lv.270</strong>！'
+      },
+      {
+        lv: 'Lv.270', ic: 'eqp_emblem',
+        res: '<strong>罕見米特拉的憤怒箱×1</strong>、<strong>奧迪溫 7 等符文券×1</strong>、選擇真實×300、<strong>藍莓×4</strong>（一般1+高級3）',
+        use: '① 手上 1+4＝<strong>5 張藍莓全打完 → 直衝 Lv.272.72%</strong>！<br/>② 打開米特拉箱拿法師畢業徽章，<strong>直接吃藍晶 40k 送的傳說卷 100%＋附加罕見卷 100%＋所有方塊</strong>洗出頂級魔攻％＋無視，帶回本服傳家寶！'
+      }
+    ];
+
+    document.getElementById('pass-allocation-table').innerHTML = passAlloc.map(r => `
+      <tr class="hover:bg-[var(--content)] transition-colors">
+        <td class="py-2.5 pr-2 font-mono font-bold text-[var(--primary)]">${r.lv}</td>
+        <td class="py-2.5 px-2">
+          <div class="flex items-start gap-2">
+            ${iconHtml(r.ic, r.lv, 'sm')}
+            <span class="leading-relaxed">${r.res}</span>
+          </div>
+        </td>
+        <td class="py-2.5 pl-2 text-[var(--muted-foreground)] leading-relaxed">${r.use}</td>
+      </tr>
+    `).join('');
+
+    // ---------- TAB 2: S4 Features ----------
+    document.getElementById('s4-features').innerHTML = [
+      { ic: 'item_cube', title: '1. 拍賣場與一般伺服器整合', color: 'var(--chart-1)', desc: '挑戰服拍賣直接與原服互通，只要有楓幣就能拉裝備（如濃姬羽毛筆、頂培、神秘防具）、時裝與寵物。' },
+      { ic: 'eqp_genesis', title: '2. 全新「挑戰連接」系統', color: 'var(--chart-2)', desc: '原服 Lv.30～284 未解放舊角也可移入挑戰服重練拿獎勵；但若你是要練新職業蕾媞，直接新創綁定究極燃燒 MAX＋高級通行證最單純！' },
+      { ic: 'sk_6_janus', title: '3. 免費 30 等雅努斯＋Lv.259 副本化', color: 'var(--chart-3)', desc: 'Lv.259 以下指導圖全面副本化不搶圖；達 Lv.260 六轉直接免費給 30 等靈魂雅努斯支援直到 2027/04/06。' },
+      { ic: 'sk_c_dhs', title: '4. 新賽季王「梅琳」＋安可第二角', color: 'var(--chart-4)', desc: '普通梅琳 (Lv.270)／困難梅琳 (Lv.280) 有機率掉永恆與漆黑箱；達 285＋創世解放後還能開啟獨立獎勵的「安可角色」。' }
+    ].map(f => `
+      <div class="p-3.5 rounded-xl bg-[var(--content)] border-l-4 border border-[var(--card-border)] flex items-start gap-3" style="border-left-color: ${f.color}">
+        ${iconHtml(f.ic, f.title, 'md')}
+        <div class="min-w-0">
+          <div class="font-bold text-sm">${f.title}</div>
+          <p class="text-[var(--muted-foreground)] mt-1 leading-relaxed">${f.desc}</p>
+        </div>
+      </div>
+    `).join('');
+
+    // ---------- TAB 3: Coin Shop Priority ----------
+    document.getElementById('shop-priority').innerHTML = [
+      {
+        ic: 'item_cube', title: '第 1 順位｜帶回本服最保值資產', col: 'var(--chart-1)',
+        list: ['卡勒馬驚訝樂觀卷軸 / 亞克回真', '傳說潛能卷 / 附加罕見卷 / 恢復＆附加方塊', '命運挑戰者圖騰強化卷軸 / 心臟升級模組']
+      },
+      {
+        ic: 'item_frag', title: '第 2 順位｜補強蕾媞打王門檻', col: 'var(--chart-2)',
+        list: ['靈魂艾爾達碎片（砸起源與主力精通）', '真實符文 AUT（快速拉高 260+ 增傷）', '核心寶石（補齊 4 核 6 技 Lv.60）']
+      },
+      {
+        ic: 'item_node', title: '第 3 順位｜衝等消耗＆戰地補血', col: 'var(--chart-3)',
+        list: ['高級 EXP 券（留 255～260 或 275～280）', '活動草莓農場入場券（200～230 必搶！）', '限定小屋家具／時裝與絕版外觀']
+      }
+    ].map(c => `
+      <div class="p-3.5 rounded-xl bg-[var(--content)] border border-[var(--card-border)] space-y-2">
+        <div class="flex items-center gap-2 font-bold" style="color: ${c.col}">
+          ${iconHtml(c.ic, c.title, 'sm')}
+          <span>${c.title}</span>
+        </div>
+        <ul class="space-y-1 text-[var(--muted-foreground)]">
+          ${c.list.map(x => `<li>• ${x}</li>`).join('')}
+        </ul>
+      </div>
+    `).join('');
+
+    // ---------- TAB 4: Tier Calculator ----------
+    function calcLevelPoints(lv) {
+      if (lv < 260) return 0;
+      let pts = 3000;
+      for (let l = 261; l <= lv; l++) {
+        if (l <= 269) pts += 300;
+        else if (l <= 274) pts += 700;
+        else if (l <= 279) pts += 1000;
+        else if (l <= 284) pts += 1500;
+        else if (l <= 289) pts += 2000;
+        else if (l === 290) pts += 5000;
+      }
+      return pts;
+    }
+
+    const tiers = [
+      { name: '青銅', pts: 5000, cond: '5,000 分', rewards: '靈魂碎片×100、靈魂×3、<strong>3 級特殊技能戒指選擇券</strong>、徽章機器人', tag: '先選永續/規範3' },
+      { name: '白銀', pts: 10000, cond: '10,000 分', rewards: '靈魂碎片×100、靈魂×3、<strong>4 級特殊技能戒指選擇券</strong>', tag: '湊齊雙塔戒！' },
+      { name: '黃金', pts: 15000, cond: '15,000 分', rewards: '靈魂碎片×100、靈魂×3、<strong>妖精之心×1</strong>、<strong>命運挑戰者的圖騰</strong>', tag: '永久心臟+圖騰' },
+      { name: '白金', pts: 20000, cond: '20,000 分', rewards: '<strong>靈魂碎片×300、靈魂×5</strong>、圖騰強化卷×1', tag: '砸蕾媞六轉' },
+      { name: '翡翠', pts: 30000, cond: '30,000 分', rewards: '<strong>傳說潛能卷 100% (200級)</strong>、恢復方塊×30、<strong>達成 200 秘藥×20</strong>、圖騰強化卷', tag: '20隻戰地直接200' },
+      { name: '藍晶（S4 新增）', pts: 40000, cond: '40,000 分', rewards: '<strong>附加罕見卷 100% (200級)</strong>、<strong>傳說潛能卷 100% (200級)</strong>、冬季套組', tag: '全砸270米特拉!' },
+      { name: '鑽石', pts: 50000, cond: '50,000 分', rewards: '<strong>珍貴附加方塊×30</strong>、<strong>心臟升級模組：電漿×1</strong>、圖騰強化卷', tag: '高級證最佳目標' },
+      { name: '大師', pts: 70000, cond: '70,000 分＋普梅琳', rewards: '<strong>記憶防具 18 星強化卷 (200級)×3</strong>、<strong>達成 250 秘藥×1</strong>、恢復方塊×30', tag: '進階衝刺目標' },
+      { name: '挑戰者', pts: 90000, cond: '90,000 分＋困梅琳', rewards: '<strong>靈魂雅努斯技能強化券 (20 級)</strong>、限定小屋家具（前300名升超級挑戰者）', tag: '頂尖畢業' }
+    ];
+
+    function updateCalculator() {
+      const lv = parseInt(document.getElementById('rng-level').value, 10);
+      const bossPts = parseInt(document.getElementById('rng-boss').value, 10);
+      const lvPts = calcLevelPoints(lv);
+      const total = lvPts + bossPts;
+
+      document.getElementById('out-level').textContent = `Lv. ${lv}`;
+      document.getElementById('out-lv-pts').textContent = lvPts.toLocaleString();
+      document.getElementById('out-boss').textContent = `${bossPts.toLocaleString()} 分`;
+      document.getElementById('out-total').textContent = `${total.toLocaleString()} 分`;
+
+      let current = '初學者';
+      let nextObj = tiers[0];
+      for (let i = 0; i < tiers.length; i++) {
+        if (total >= tiers[i].pts) {
+          current = tiers[i].name;
+          nextObj = tiers[i + 1] || null;
+        }
+      }
+      document.getElementById('out-tier').textContent = current;
+      document.getElementById('calc-badge').textContent = `預估達成：${current}（${total.toLocaleString()} 分）`;
+
+      if (nextObj) {
+        const diff = nextObj.pts - total;
+        const extra = nextObj.pts === 70000 ? '（需通關普通梅琳）' : nextObj.pts === 90000 ? '（需通關困難梅琳）' : '';
+        document.getElementById('out-next').textContent = `距「${nextObj.name}」還差 ${diff.toLocaleString()} 分 ${extra}`;
+      } else {
+        document.getElementById('out-next').textContent = '已達最高「挑戰者」積分門檻！（需通關困難梅琳）';
+      }
+
+      document.getElementById('tier-table-body').innerHTML = tiers.map(t => {
+        const unlocked = total >= t.pts;
+        return `
+          <tr class="${unlocked ? 'tier-unlocked' : 'hover:bg-[var(--content)]'} transition-colors">
+            <td class="py-2.5 pr-2 font-bold">${unlocked ? '✓ ' : ''}${t.name}</td>
+            <td class="py-2.5 px-2 font-mono">${t.cond}</td>
+            <td class="py-2.5 px-2 text-[var(--muted-foreground)]">${t.rewards}</td>
+            <td class="py-2.5 pl-2"><span class="px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)] font-medium">${t.tag}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('rng-level').addEventListener('input', updateCalculator);
+    document.getElementById('rng-boss').addEventListener('input', updateCalculator);
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('rng-level').value = btn.dataset.presetLv;
+        document.getElementById('rng-boss').value = btn.dataset.presetBoss;
+        updateCalculator();
+      });
+    });
+
+    // Init
+    runExpSim();
+    updateCalculator();
+  </script>
+
+  <script>
+    (function() {
+      const root = document.documentElement;
+      const btn = document.getElementById('site-theme-toggle');
+      function applyTheme(mode) {
+        if (mode === 'light') {
+          root.classList.add('light');
+          if (btn) btn.textContent = '切換深色';
+        } else {
+          root.classList.remove('light');
+          if (btn) btn.textContent = '切換亮色';
+        }
+        try { localStorage.setItem('ms_guide_theme', mode); } catch (e) {}
+      }
+      let saved = 'dark';
+      try { saved = localStorage.getItem('ms_guide_theme') || 'dark'; } catch (e) {}
+      applyTheme(saved);
+      if (btn) {
+        btn.addEventListener('click', () => {
+          applyTheme(root.classList.contains('light') ? 'dark' : 'light');
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
